@@ -662,6 +662,31 @@
   color: var(--text-faint);
 }
 
+/* ── feedback on a talk ────────────────────────────────────────────── */
+
+.feedback-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* A reported recollection borrows the quote block's shape but not its rule
+   colour, so the two are not mistaken for each other at a glance. */
+.feedback-list .pull-quote:not(blockquote) {
+  border-left-color: var(--rule-strong);
+}
+
+.feedback-points {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
 /* ── citation ──────────────────────────────────────────────────────── */
 
 .citation {

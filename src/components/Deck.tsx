@@ -80,13 +80,17 @@ export function Deck({ presentation }: { presentation: Presentation }) {
 
 /** The controls the deck itself listens for, stated rather than discovered. */
 export function DeckControls({ presentation }: { presentation: Presentation }) {
-  if (presentation.media.kind !== "deck") return null;
+  const { media } = presentation;
+  if (media.kind !== "deck") return null;
+  // The decks were written separately and address their slides differently,
+  // so the example comes from the deck rather than from a house convention.
+  const example = `#${media.hashPrefix}9`;
   return (
     <p className="cv-note">
       <strong>In the deck: </strong>
       arrow keys or click to move between slides, <kbd>F</kbd> for full screen,{" "}
       <kbd>Home</kbd> and <kbd>End</kbd> for the first and last. Adding{" "}
-      <code>#s9</code> to the deck&rsquo;s address opens it at slide 9.
+      <code>{example}</code> to the deck&rsquo;s address opens it at slide 9.
     </p>
   );
 }
