@@ -32,6 +32,7 @@ export function PresentationDetail() {
     { id: "slides", label: "Slides" },
     { id: "takeaways", label: "What you leave with" },
     ...(talk.handouts?.length ? [{ id: "handouts", label: "Handouts" }] : []),
+    ...(talk.feedback?.length ? [{ id: "feedback", label: "What came back" }] : []),
   ];
 
   const deckHref = talk.media.kind === "images" ? undefined : talk.media.href;
@@ -135,6 +136,54 @@ export function PresentationDetail() {
                     </span>
                   </span>
                 </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {!!talk.feedback?.length && (
+        <Section id="feedback" title="What came back">
+          <ul className="feedback-list">
+            {talk.feedback.map((f, i) => (
+              <li key={i}>
+                {f.quote ? (
+                  <blockquote className="pull-quote">
+                    {f.quote}
+                    <cite>
+                      {f.from}
+                      {f.role ? `, ${f.role}` : ""}
+                      {f.context ? ` \u00B7 ${f.context}` : ""}
+                    </cite>
+                  </blockquote>
+                ) : (
+                  /* Not in quote marks on purpose: this is what was said as I
+                     remember it, and dressing a recollection up as a
+                     transcript would be the one thing a page about honest
+                     documents should not do. */
+                  <div className="pull-quote">
+                    {f.summary}
+                    {!!f.points?.length && (
+                      <ul className="feedback-points">
+                        {f.points.map((point, j) => (
+                          <li key={j}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <cite>
+                      {f.fromUrl ? (
+                        <a href={f.fromUrl} target="_blank" rel="noopener noreferrer">
+                          {f.from}
+                        </a>
+                      ) : (
+                        f.from
+                      )}
+                      {f.role ? `, ${f.role}` : ""}
+                      {f.context ? ` \u00B7 ${f.context}` : ""}
+                      {" \u00B7 reported, not verbatim"}
+                    </cite>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
